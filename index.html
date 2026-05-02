@@ -32,8 +32,8 @@
 --gray-text:#4A4440;
 --text-dark:#2C2320;
 }
-html{scroll-behavior:smooth}
-body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text-dark);line-height:1.7}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Jost',sans-serif;background:var(--text-dark);color:var(--text-dark);line-height:1.7;overflow-x:hidden}
 
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.25rem 2.5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(250,247,242,0.92);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--gray-light)}
@@ -44,7 +44,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.25rem 2.5rem;displ
 .nav-phone{font-size:0.8rem;color:var(--gray-warm);letter-spacing:0.06em}
 
 /* HERO */
-#page-home{display:block}
+#page-home{display:block;background:var(--cream)}
 .hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;position:relative}
 .hero-image{position:relative;overflow:hidden}
 .hero-image img{width:100%;height:100%;object-fit:cover;object-position:center top}
@@ -109,7 +109,7 @@ footer{background:var(--text-dark);padding:3rem 0;color:rgba(255,255,255,0.5)}
 
 /* ===== BOOKING PAGE ===== */
 #page-booking{display:none}
-.booking-wrap{min-height:100svh;padding-top:80px;background:var(--cream)}
+.booking-wrap{min-height:100svh;padding-top:80px;background:var(--cream);overflow-x:hidden}
 .booking-header{background:var(--warm-white);border-bottom:0.5px solid var(--gray-light);padding:2rem 2.5rem}
 .booking-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--text-dark)}
 .booking-subtitle{font-size:0.82rem;color:var(--gray-warm);margin-top:0.25rem}
@@ -215,13 +215,17 @@ footer{background:var(--text-dark);padding:3rem 0;color:rgba(255,255,255,0.5)}
 @media(max-width:768px){
 .hero{grid-template-columns:1fr;min-height:auto}
 .hero-image{height:55svh;order:-1}
-.hero-content{padding:3rem 1.5rem 2rem}
+.hero-content{padding:3rem 1.5rem 2rem;align-items:center;text-align:center}
+.hero-subtitle{max-width:100%}
+.hero-buttons{align-items:stretch;width:100%;max-width:320px}
+.btn-primary,.btn-secondary,.btn-outline{width:100%;justify-content:center;text-align:center}
 .about-grid{grid-template-columns:1fr;gap:3rem}
 .about-badge{bottom:-1rem;right:-0.5rem}
 .reviews-grid{grid-template-columns:1fr}
 .calendar-layout{grid-template-columns:1fr;gap:2rem}
 .cal-wrap{width:100%}
-.footer-inner{flex-direction:column;align-items:flex-start}
+.footer-inner{flex-direction:column;align-items:center;text-align:center}
+.footer-links{flex-wrap:wrap;justify-content:center;gap:1rem}
 nav{padding:1rem 1.5rem}
 .booking-body{padding:2rem 1.25rem}
 .booking-footer{padding:1rem 1.25rem}
@@ -229,19 +233,20 @@ nav{padding:1rem 1.5rem}
 .about-values{gap:1.25rem}
 .progress-bar{gap:0;overflow-x:auto}
 .progress-sep{width:16px}
+.selected-count{display:none}
 }
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="logo">
+  <div class="logo" onclick="showHome()" style="cursor:pointer">
     <div class="logo-mark">
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-4H7l5-8v4h4l-5 8z"/></svg>
     </div>
     <span class="logo-text">Conny Friseursalon</span>
   </div>
-  <span class="nav-phone">Termine & mehr</span>
+
 </nav>
 
 <!-- ==================== HOME PAGE ==================== -->
@@ -267,10 +272,7 @@ nav{padding:1rem 1.5rem}
       <button class="btn-outline">Sonstige Leistungen</button>
     </div>
   </div>
-  <div class="hero-scroll">
-    <span>Mehr</span>
-    <div class="scroll-line"></div>
-  </div>
+
 </section>
 
 <section class="about">
@@ -357,7 +359,7 @@ nav{padding:1rem 1.5rem}
         <a href="#">Öffnungszeiten</a>
       </div>
     </div>
-    <p class="footer-copy">© 2025 Conny Friseursalon · Alle Rechte vorbehalten</p>
+    <p class="footer-copy">© 2026 Conny Friseursalon · Alle Rechte vorbehalten</p>
   </div>
 </footer>
 
